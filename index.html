@@ -14,7 +14,7 @@
 <title>Atta Eventos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: barra lateral oscura con marca y navegación; contenido a la derecha. En la vista del equipo, la app se muestra dentro de un teléfono (en celular, a pantalla completa). Dirección: estudio de foto de noche, tinta azul profundo con acento ámbar "hora dorada". */
 :root{
@@ -25,8 +25,8 @@
   --good:#127a47; --good-soft:#dff3e8; --warn:#9a5c06; --warn-soft:#fcefd6; --crit:#c2302a; --crit-soft:#fbe4e2;
   --ty-boda:#c2416b; --ty-boda-s:#fce6ee; --ty-xv:#7c4ddb; --ty-xv-s:#efe8fd; --ty-corp:#0f7f86; --ty-corp-s:#dcf3f3; --ty-ses:#a8650a; --ty-ses-s:#fcefd6; --ty-otro:#5b6477; --ty-otro-s:#eceef2;
   --shadow:0 1px 2px rgba(15,23,41,.04),0 4px 14px -8px rgba(15,23,41,.10);
-  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:16px;
 }
 @media (prefers-color-scheme: dark){
@@ -432,6 +432,135 @@ label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
   .nav button,.tabs button{-webkit-tap-highlight-color:transparent;overflow:visible}
 }
 @media (prefers-reduced-motion: reduce){.nav .ind,.tabs .ind,.nav button svg,.tabs button svg{transition:none}}
+
+/* ================= PREMIUM / MINIMAL ================= */
+.tile.dark .up{color:var(--accent-on-dark,var(--accent))}
+.toast .ic{background:var(--hero,#0f1729)}
+.toast .ic i{border-color:var(--accent-on-dark,var(--brand))}
+#sp-mark .mark i{border-color:var(--mark-ring)}
+:root{--bg:#f6f6f7;--surface:#ffffff;--surface-2:#f6f6f7;--line:#ebebee;--muted:#6b6f7b;--ink:#111318;--pri:#111318;--r:14px;--shadow:none;--hero:#0f1729;--mark-ring:#0f1729;--ease:cubic-bezier(.2,.8,.2,1)}
+body{letter-spacing:-.006em;font-feature-settings:"ss01","cv11"}
+h1{font-size:30px;font-weight:600;letter-spacing:-.035em}
+h2{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.eyebrow{font-size:11px;letter-spacing:.09em;font-weight:500}
+.card{box-shadow:none;border-color:var(--line);border-radius:var(--r)}
+.tile .big{font-weight:600;letter-spacing:-.04em}
+.tile .lab{font-size:12.5px;font-weight:500}
+.tile.dark{background:var(--hero);border-color:transparent}
+.btn{font-weight:500;border-radius:9px;transition:transform .12s var(--ease),background .2s,border-color .2s,opacity .2s}
+.btn.pri{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 1px 2px rgba(0,0,0,.12)}
+.pill{font-weight:500}
+.row .amt{font-weight:600;font-family:var(--font-body)}
+.date b{font-weight:600}
+.btn:active,.row:active,button.tile:active,.th:active,.pal-it:active{transform:scale(.97)}
+.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+.mark i{border-color:var(--mark-ring)}
+.nav{transition:padding .3s var(--ease)}
+.nav button{position:relative}
+.nav .nl{white-space:nowrap}
+#splash{background:var(--hero)}
+
+/* menú lateral: indicador, lupa con cursor, atajos */
+.nav.vert .ind{display:block;background:rgba(255,255,255,.08);border-radius:10px;box-shadow:inset 2px 0 0 var(--accent)}
+.nav.vert button[aria-current="page"]{background:none;box-shadow:none}
+.nav.vert button svg{transform:scale(var(--s));transform-origin:center;transition:transform .2s var(--ease)}
+.nav.vert button .nl{display:inline-block;transform:translateX(calc((var(--s) - 1) * 18px));transition:transform .2s var(--ease)}
+.nav.vert.hovering button:not(.hot) .nl{opacity:.6}
+.nav.vert button.hot{color:var(--side-hi)}
+.kbd{margin-left:auto;font:500 11px var(--font-body);color:var(--side-ink);border:1px solid var(--side-line);border-radius:5px;padding:0 6px;line-height:18px;opacity:0;transition:opacity .2s}
+.badge + .kbd{margin-left:6px}
+.nav:hover .kbd{opacity:.75}
+.tabs .kbd{display:none}
+.tabs.hovering button:not(.hot) span:not(.badge){opacity:.55}
+
+/* menú plegable */
+.side-toggle{display:inline-flex}
+.app{transition:grid-template-columns .38s var(--ease)}
+@media (min-width:821px){
+  .app.collapsed{grid-template-columns:76px 1fr}
+  .app.collapsed .nav{padding:18px 12px}
+  .app.collapsed .brand{justify-content:center;padding:4px 0 22px}
+  .app.collapsed .brand > div,.app.collapsed .nav .sec,.app.collapsed .nav .nl,.app.collapsed .who > div,.app.collapsed .side-note,.app.collapsed .kbd{display:none}
+  .app.collapsed .nav button{justify-content:center;padding:12px 0}
+  .app.collapsed .nav .badge{position:absolute;top:3px;right:8px;min-width:16px;height:16px;font-size:10px;margin:0}
+  .app.collapsed .who{justify-content:center;padding:12px 0}
+  .app.collapsed .nav.vert .ind{box-shadow:none}
+}
+
+/* barra superior */
+.search-btn{color:var(--muted);gap:8px;padding:7px 10px 7px 12px;min-width:200px;justify-content:flex-start;background:var(--surface)}
+.search-btn svg{width:15px;height:15px}
+.search-btn span{margin-right:auto}
+kbd{font:500 11px var(--font-body);color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface);white-space:nowrap}
+.bell{display:inline-flex}
+.bell.ring svg{animation:ring .9s var(--ease)}
+.badge.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ring{0%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+
+/* combinaciones de color */
+:root.side-light{--side-ink:#5d616d;--side-hi:#111318;--side-line:rgba(17,19,24,.08)}
+:root.side-light .nav{border-right:1px solid var(--line)}
+:root.side-light .nav button:hover{background:rgba(17,19,24,.04)}
+:root.side-light .nav.vert .ind{background:rgba(17,19,24,.06)}
+:root.side-light .nav .sec{color:#9196a1}
+:root.side-light .side-note{background:rgba(17,19,24,.04)}
+:root.side-light .nav button[aria-current="page"]{color:var(--side-hi)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.th{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 10px;text-align:left;transition:border-color .2s,transform .12s}
+.th:hover{border-color:var(--muted)}
+.th[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.th-sw{width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 0 52%,var(--b) 52% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.th-name{font-size:12.5px;font-weight:500;line-height:1.25}
+.custom-pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:500;cursor:pointer}
+.pick input{width:28px;height:28px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+.custom-pair.on .pick{border-color:var(--ink)}
+
+/* transiciones entre secciones */
+#view{view-transition-name:main}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(main){animation:vt-out .16s ease-in both}
+::view-transition-new(main){animation:vt-in .34s var(--ease) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+#view.enter > *{animation:vt-in .34s var(--ease) both}
+
+/* notificaciones */
+#toasts{gap:10px}
+.toast{position:relative;overflow:hidden;animation:t-in .55s cubic-bezier(.2,1.2,.3,1) both;transform-origin:top center;cursor:pointer;border-radius:20px}
+.toast.leave{animation:t-out .36s cubic-bezier(.4,0,1,1) both}
+.toast .tbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--brand);transform-origin:left;animation:t-bar 4.6s linear both;opacity:.7}
+@keyframes t-in{0%{opacity:0;transform:translateY(-28px) scale(.9)}60%{opacity:1}100%{transform:none}}
+@keyframes t-out{to{opacity:0;transform:translateY(-22px) scale(.94)}}
+@keyframes t-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* buscador de comandos */
+.sheet.palette{max-width:560px;padding:0;gap:0;overflow:hidden;margin-top:10vh;animation:pal-in .26s var(--ease) both}
+#modal .sheet{animation:pal-in .26s var(--ease) both}
+@keyframes pal-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.pal-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pal-in svg{width:18px;height:18px;color:var(--muted)}
+.pal-in input{flex:1;border:0;padding:6px 0;font-size:16px;background:none;box-shadow:none}
+.pal-in input:focus{box-shadow:none}
+.pal-list{display:flex;flex-direction:column;padding:6px;max-height:50vh;overflow:auto}
+.pal-it{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:10px;padding:10px 12px;text-align:left;font-size:14px}
+.pal-it svg{width:18px;height:18px;color:var(--muted);flex:none}
+.pal-it.sel,.pal-it:hover{background:var(--surface-2)}
+.pal-it.sel svg{color:var(--accent-ink)}
+.pal-foot{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pal-foot kbd{margin-right:3px}
+.sc{display:flex;flex-direction:column}
+.sc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.sc-row:first-child{border-top:0}
+.sc-row kbd{margin-left:4px}
+
+@media (max-width:820px){
+  .side-toggle,.search-btn,.kbd,.pill.demo{display:none}
+  h1{font-size:25px}
+  .sheet.palette{margin-top:4vh}
+}
+@media (prefers-reduced-motion: reduce){.toast,.toast.leave,.toast .tbar,.bell.ring svg,.badge.pop,#view.enter > *,#modal .sheet{animation:none}}
 </style>
 </head>
 <body>
@@ -537,6 +666,8 @@ let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+const inApk = () => /; wv\)/.test(navigator.userAgent);
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }
@@ -562,26 +693,44 @@ const whyPending = x => {
 };
 
 /* ---------- personalización ---------- */
-const COLORS = [['Ámbar','#e2952a'],['Coral','#e8604c'],['Rosa','#d6457a'],['Violeta','#7c4ddb'],['Azul','#2f6fde'],['Turquesa','#0e8a92'],['Verde','#1f9d55'],['Grafito','#4a5568']];
+const THEMES = [
+  {id:'medianoche', name:'Medianoche y ámbar', side:'#0f1729', accent:'#e2952a'},
+  {id:'grafito', name:'Grafito y coral', side:'#18181b', accent:'#f2674a'},
+  {id:'bosque', name:'Bosque y salvia', side:'#10251f', accent:'#4fae7f'},
+  {id:'vino', name:'Vino y durazno', side:'#2b1020', accent:'#e8916b'},
+  {id:'oceano', name:'Océano y turquesa', side:'#0b2230', accent:'#1fb5a8'},
+  {id:'noche', name:'Noche y lavanda', side:'#1b1730', accent:'#9b87f5'},
+  {id:'arena', name:'Arena y caramelo', side:'#f3eee6', accent:'#b3742c'},
+  {id:'blanco', name:'Blanco y tinta', side:'#ffffff', accent:'#18181b'}
+];
 const BRAND_KEY = 'atta-eventos-marca';
-const brand = {name:'', logo:null, color:'#e2952a', side:'oscura'};
+const brand = {name:'', logo:null, theme:'medianoche', color:'#e2952a', sideColor:'#0f1729'};
 try { Object.assign(brand, JSON.parse(localStorage.getItem(BRAND_KEY) || '{}')); } catch (e) {}
+if (!brand.sideColor) brand.sideColor = '#0f1729';
 function saveBrand() { try { localStorage.setItem(BRAND_KEY, JSON.stringify(brand)); } catch (e) {} }
-function applyBrand() { const r = document.documentElement; r.style.setProperty('--brand', brand.color); r.classList.toggle('side-color', brand.side === 'color'); }
+const lum = hex => { const n = parseInt(String(hex).replace('#', ''), 16); if (isNaN(n)) return 0; const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+function applyBrand() {
+  const r = document.documentElement, light = lum(brand.sideColor) > .5;
+  r.style.setProperty('--brand', brand.color);
+  r.style.setProperty('--side', brand.sideColor);
+  r.style.setProperty('--hero', light ? '#16171c' : brand.sideColor);
+  r.style.setProperty('--mark-ring', lum(brand.color) < .12 ? '#ffffff' : '#0f1729');
+  r.style.setProperty('--accent-on-dark', lum(brand.color) < .12 ? '#ffffff' : brand.color);
+  r.classList.toggle('side-light', light);
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.setAttribute('content', light ? '#ffffff' : brand.sideColor);
+}
 const bizName = () => brand.name.trim() || 'Atta Eventos';
 const markHtml = () => brand.logo ? '<span class="mark img"><img src="' + brand.logo + '" alt="Logo"></span>' : '<span class="mark"><i></i></span>';
 function brandForm() {
-  const custom = !COLORS.some(c => c[1].toLowerCase() === brand.color.toLowerCase());
+  const custom = brand.theme === 'propia';
   modal('<div class="head"><h2>Personalizar</h2><button class="btn sm pri" data-a="close">Listo</button></div>' +
     '<label for="br-name">Nombre de la productora<input type="text" id="br-name" maxlength="40" placeholder="Ej. Estudio Luz de Oro" value="' + esc(brand.name) + '"></label>' +
     '<div class="field"><span class="lbl">Logo</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="logo-prev">' + (brand.logo ? '<img src="' + brand.logo + '" alt="Logo actual">' : '<span class="small muted">Sin logo</span>') + '</div>' +
       '<label class="btn" for="br-logo" style="flex-direction:row">' + (brand.logo ? 'Cambiar logo' : 'Subir logo') + '</label><input type="file" id="br-logo" accept="image/*" hidden>' + (brand.logo ? '<button class="btn no" data-a="logo-clear">Quitar</button>' : '') + '</div><span class="small muted">PNG o JPG. Se ve mejor cuadrado y con fondo blanco o transparente.</span></div>' +
-    '<div class="field"><span class="lbl">Color de la app</span><div class="swatches">' + COLORS.map(c => '<button class="sw" style="--c:' + c[1] + '" data-a="color" data-c="' + c[1] + '" aria-label="' + c[0] + '" title="' + c[0] + '" aria-pressed="' + (brand.color.toLowerCase() === c[1].toLowerCase()) + '"></button>').join('') +
-      '<label class="sw-custom" for="br-color"><input type="color" id="br-color" value="' + esc(brand.color) + '">' + (custom ? 'Color propio ✓' : 'Otro color') + '</label></div></div>' +
-    '<div class="field"><span class="lbl">Barra lateral</span><div class="seg" role="group" aria-label="Barra lateral"><button data-a="side" data-s="oscura" aria-pressed="' + (brand.side !== 'color') + '">Oscura</button><button data-a="side" data-s="color" aria-pressed="' + (brand.side === 'color') + '">Del color de la app</button></div></div>' +
-    '<div class="field"><span class="lbl">Instalar en el celular</span>' + (isStandalone() ? '<span class="small muted">Ya está instalada como app en este celular.</span>' : installEvt ? '<button class="btn pri" data-a="install" style="align-self:flex-start">Instalar app</button>' : isIOS() ? '<span class="small muted">En Safari toque el botón Compartir y luego “Agregar a inicio”.</span>' : '<span class="small muted">En Chrome abra el menú ⋮ y toque “Instalar app” o “Agregar a pantalla principal”.</span>') + '</div>' +
-    '<div class="field"><span class="lbl">Datos de ejemplo</span><div><button class="btn no sm" data-a="reset">Reiniciar demo</button></div><span class="small muted">Regresa los eventos, gastos y avisos de ejemplo. No borra su nombre ni su logo.</span></div>' +
-    '<p class="small muted">Los cambios se guardan en este celular o computadora.</p>');
+    '<div class="field"><span class="lbl">Combinación de colores</span><div class="themes">' + THEMES.map(t => '<button class="th" data-a="theme" data-t="' + t.id + '" aria-pressed="' + (brand.theme === t.id) + '"><span class="th-sw" style="--a:' + t.side + ';--b:' + t.accent + '"><i></i></span><span class="th-name">' + t.name + '</span></button>').join('') + '</div></div>' +
+    '<div class="field"><span class="lbl">Combinación propia</span><div class="custom-pair' + (custom ? ' on' : '') + '"><label class="pick" for="br-side"><input type="color" id="br-side" value="' + esc(brand.sideColor) + '">Menú</label><label class="pick" for="br-color"><input type="color" id="br-color" value="' + esc(brand.color) + '">Acento</label>' + (custom ? '<span class="pill acc">En uso</span>' : '') + '</div></div>' +
+    '<div class="field"><span class="lbl">Instalar en el celular</span>' + (isStandalone() || inApk() ? '<span class="small muted">Ya está instalada como app en este dispositivo.</span>' : isAndroid() ? '<a class="btn pri" href="Atta-Eventos.apk" download style="align-self:flex-start">Descargar app para Android</a><span class="small muted">Al abrir el archivo, Android le pedirá permitir la instalación de esta app.</span>' : /windows/i.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent) ? '<a class="btn pri" href="Atta-Eventos-Windows.exe" download style="align-self:flex-start">Descargar para Windows</a><span class="small muted">Ábralo una vez: se instala con ícono en el escritorio y en el menú Inicio. Si Windows muestra un aviso, toque “Más información” y luego “Ejecutar de todas formas”.</span>' : installEvt ? '<button class="btn pri" data-a="install" style="align-self:flex-start">Instalar app</button>' : isIOS() ? '<span class="small muted">En Safari toque Compartir y luego “Agregar a inicio”.</span>' : '<span class="small muted">En Android descargue la app (archivo .apk). En Chrome o Edge para computadora use el botón Instalar de la barra de direcciones.</span>') + '</div>' +
+    '<div class="field"><span class="lbl">Datos de ejemplo</span><div><button class="btn no sm" data-a="reset">Reiniciar demo</button></div><span class="small muted">Regresa los eventos, gastos y avisos de ejemplo. No borra su nombre, logo ni colores.</span></div>');
 }
 function loadLogo(file) {
   const rd = new FileReader();
@@ -865,14 +1014,22 @@ const NAV = {
 };
 const VIEWS = {inicio:vInicio, calendario:vCalendario, evento:vEvento, aprobaciones:vAprobaciones, equipo:vEquipo, reportes:vReportes, avisos:vAvisos, 'mis-eventos':vMisEventos, registrar:vRegistrar, 'mis-gastos':vMisGastos};
 function navButtons(cur) {
-  return NAV[state.role].map(n => { const b = n[0] === 'aprobaciones' ? pendings().length : n[0] === 'avisos' ? unread(me()) : 0;
-    return '<button data-a="go" data-v="' + n[0] + '" class="nv-' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + icon(n[0]) + '<span>' + n[1] + '</span>' + (b ? '<span class="badge">' + b + '</span>' : '') + '</button>'; }).join('');
+  return NAV[state.role].map((n, i) => { const b = n[0] === 'aprobaciones' ? pendings().length : n[0] === 'avisos' ? unread(me()) : 0;
+    return '<button data-a="go" data-v="' + n[0] + '" class="nv-' + n[0] + '" title="' + n[1] + ' (' + (i + 1) + ')"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + icon(n[0]) + '<span class="nl">' + n[1] + '</span>' + (b ? '<span class="badge' + (state.popBadge && n[0] === 'avisos' ? ' pop' : '') + '">' + b + '</span>' : '') + '<kbd class="kbd">' + (i + 1) + '</kbd></button>'; }).join('');
 }
+const UI_KEY = 'atta-eventos-ui';
+const ui = {collapsed:false};
+try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_KEY) || '{}')); } catch (e) {}
+function toggleCollapse() { ui.collapsed = !ui.collapsed; try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) {} document.querySelector('.app').classList.toggle('collapsed', ui.collapsed); setTimeout(setupBars, 380); }
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const MOD = IS_MAC ? '⌘' : 'Ctrl';
 function render() {
   const owner = state.role === 'owner';
   document.querySelector('.app').classList.toggle('team', !owner);
-  $('#top').innerHTML = '<div class="ctx"><span class="mobile-brand">' + markHtml() + esc(bizName()) + '</span><span class="pill demo">Demo con datos de ejemplo</span></div>' +
-    '<button class="btn sm icon-btn bell" data-a="go" data-v="avisos" aria-label="Avisos">' + icon('avisos') + (unread(me()) ? '<span class="badge">' + unread(me()) + '</span>' : '') + '</button>' +
+  document.querySelector('.app').classList.toggle('collapsed', !!ui.collapsed);
+  $('#top').innerHTML = '<div class="ctx"><button class="btn sm icon-btn side-toggle" data-a="collapse" aria-label="' + (ui.collapsed ? 'Mostrar menú' : 'Ocultar menú') + '" title="' + (ui.collapsed ? 'Mostrar menú' : 'Ocultar menú') + ' (' + MOD + '+B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><span class="mobile-brand">' + markHtml() + esc(bizName()) + '</span><span class="pill demo">Demo con datos de ejemplo</span></div>' +
+    '<button class="btn sm search-btn" data-a="palette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Buscar</span><kbd>' + MOD + ' K</kbd></button>' +
+    '<button class="btn sm icon-btn bell' + (state.ring ? ' ring' : '') + '" data-a="go" data-v="avisos" aria-label="Avisos" title="Avisos">' + icon('avisos') + (unread(me()) ? '<span class="badge' + (state.popBadge ? ' pop' : '') + '">' + unread(me()) + '</span>' : '') + '</button>' +
     '<button class="btn sm icon-btn" data-a="brand" aria-label="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-.9-.6-1.4-.6-2.3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span class="lbl-txt">Personalizar</span></button>' +
     '<div class="seg" role="group" aria-label="Ver como"><button data-a="role" data-r="owner" aria-pressed="' + owner + '">Dueño</button><button data-a="role" data-r="team" aria-pressed="' + !owner + '">Equipo</button></div>' +
     (owner ? '' : '<button class="btn sm sig' + (state.offline ? ' is-off' : '') + '" data-a="signal" aria-pressed="' + !!state.offline + '">' + (state.offline ? 'Sin señal · tocar para reconectar' : 'Simular sin señal') + '</button><label for="who" style="flex-direction:row;align-items:center;gap:8px">Ver como<select id="who">' + people.map(p => '<option value="' + p.id + '"' + (p.id === state.personId ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select></label>');
@@ -892,6 +1049,7 @@ function render() {
   if (state.view === 'registrar') updDraft();
   saveData();
   setupBars();
+  state.popBadge = false; state.ring = false;
 }
 
 /* ---------- barra inferior: resaltado que se desliza + lupa al pasar el dedo ---------- */
@@ -903,8 +1061,8 @@ function isRow(bar) { return getComputedStyle(bar).flexDirection === 'row'; }
 function barBtns(bar) { return Array.from(bar.querySelectorAll('button[data-v]')).filter(b => b.offsetParent !== null); }
 function placeInd(bar, ind, b, key, instant) {
   if (!b) { ind.style.opacity = '0'; return; }
-  const r = b.getBoundingClientRect(), br = bar.getBoundingClientRect();
-  const pos = {x: r.left - br.left + 4, y: r.top - br.top + 2, w: r.width - 8, h: r.height - 4};
+  const r = b.getBoundingClientRect(), br = bar.getBoundingClientRect(), row = isRow(bar);
+  const pos = row ? {x: r.left - br.left + 4, y: r.top - br.top + 2, w: r.width - 8, h: r.height - 4} : {x: r.left - br.left, y: r.top - br.top + bar.scrollTop, w: r.width, h: r.height};
   if (instant) ind.style.transition = 'none';
   Object.assign(ind.style, {left: pos.x + 'px', top: pos.y + 'px', width: pos.w + 'px', height: pos.h + 'px', opacity: '1'});
   if (instant) { void ind.offsetWidth; ind.style.transition = ''; }
@@ -913,7 +1071,7 @@ function placeInd(bar, ind, b, key, instant) {
 function setupBar(bar, key) {
   let ind = bar.querySelector('.ind');
   if (!ind) { ind = document.createElement('span'); ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); bar.prepend(ind); }
-  if (!isRow(bar)) { ind.style.opacity = '0'; return; }
+  bar.classList.toggle('vert', !isRow(bar));
   const active = bar.querySelector('button[aria-current="page"]');
   const prev = lastInd[key];
   if (prev) { ind.style.transition = 'none'; Object.assign(ind.style, {left: prev.x + 'px', top: prev.y + 'px', width: prev.w + 'px', height: prev.h + 'px', opacity: '1'}); void ind.offsetWidth; ind.style.transition = ''; requestAnimationFrame(() => placeInd(bar, ind, active, key)); }
@@ -921,47 +1079,65 @@ function setupBar(bar, key) {
   if (bar._scrub) return;
   bar._scrub = true;
   let drag = null, hot = null;
-  const at = x => { let best = null, bd = 1e9; barBtns(bar).forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2)); if (d < bd) { bd = d; best = b; } }); return best; };
-  const lens = x => {
-    barBtns(bar).forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2)); b.style.setProperty('--s', (1 + 0.55 * Math.max(0, 1 - d / 85)).toFixed(3)); });
-    const b = at(x);
+  const pos = e => isRow(bar) ? e.clientX : e.clientY;
+  const mid = r => isRow(bar) ? r.left + r.width / 2 : r.top + r.height / 2;
+  const at = v => { let best = null, bd = 1e9; barBtns(bar).forEach(b => { const d = Math.abs(v - mid(b.getBoundingClientRect())); if (d < bd) { bd = d; best = b; } }); return best; };
+  const lens = v => {
+    const row = isRow(bar), reach = row ? 85 : 72, amt = row ? .55 : .42;
+    barBtns(bar).forEach(b => { const d = Math.abs(v - mid(b.getBoundingClientRect())); b.style.setProperty('--s', (1 + amt * Math.max(0, 1 - d / reach)).toFixed(3)); });
+    const b = at(v);
     if (b !== hot) {
       if (hot) hot.classList.remove('hot');
-      hot = b; if (hot) { hot.classList.add('hot'); try { navigator.vibrate && navigator.vibrate(6); } catch (e) {} }
+      hot = b; if (hot) { hot.classList.add('hot'); if (drag) { try { navigator.vibrate && navigator.vibrate(6); } catch (e) {} } }
       placeInd(bar, bar.querySelector('.ind'), hot, key);
     }
   };
-  const release = () => { barBtns(bar).forEach(b => { b.style.removeProperty('--s'); b.classList.remove('hot'); }); bar.classList.remove('scrubbing'); hot = null; };
+  const release = () => { barBtns(bar).forEach(b => { b.style.removeProperty('--s'); b.classList.remove('hot'); }); bar.classList.remove('scrubbing', 'hovering'); hot = null; };
+  const backToActive = () => placeInd(bar, bar.querySelector('.ind'), bar.querySelector('button[aria-current="page"]'), key);
   bar.addEventListener('pointerdown', e => {
     if (!isRow(bar) || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    drag = {x0: e.clientX, id: e.pointerId};
+    drag = {id: e.pointerId};
     try { bar.setPointerCapture(e.pointerId); } catch (err) {}
-    bar.classList.add('scrubbing'); lens(e.clientX);
+    bar.classList.add('scrubbing'); lens(pos(e));
   });
-  bar.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) lens(e.clientX); });
+  bar.addEventListener('pointermove', e => {
+    if (drag && e.pointerId === drag.id) return lens(pos(e));
+    if (e.pointerType === 'mouse' && !drag) { bar.classList.add('hovering'); lens(pos(e)); }
+  });
+  bar.addEventListener('pointerleave', e => { if (!drag) { release(); backToActive(); } });
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const target = e.type === 'pointerup' ? at(e.clientX) : null;
+    const target = e.type === 'pointerup' ? at(pos(e)) : null;
     drag = null; release();
-    if (target) { const v = target.dataset.v; if (v === state.view) { const a = bar.querySelector('.ind'); placeInd(bar, a, target, key); } else go(v); }
-    else placeInd(bar, bar.querySelector('.ind'), bar.querySelector('button[aria-current="page"]'), key);
+    if (target) { const v = target.dataset.v; if (v === state.view) placeInd(bar, bar.querySelector('.ind'), target, key); else go(v); }
+    else backToActive();
   };
   bar.addEventListener('pointerup', end);
   bar.addEventListener('pointercancel', end);
   bar.addEventListener('click', e => { if (isRow(bar) && e.detail !== 0) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 window.addEventListener('resize', () => setupBars());
-function go(v) { state.view = v; render(); $('#view').scrollTop = 0; const pb = document.getElementById('pbody'); if (pb) pb.scrollTop = 0; }
+const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(v) {
+  const run = () => { state.view = v; render(); $('#view').scrollTop = 0; const pb = document.getElementById('pbody'); if (pb) pb.scrollTop = 0; };
+  if (REDUCE) return run();
+  if (document.startViewTransition) { try { document.startViewTransition(run); return; } catch (e) {} }
+  run(); const el = $('#view'); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+}
 function toast(title, body) {
-  const el = document.createElement('div'); el.className = 'toast';
-  el.innerHTML = '<span class="ic">' + (brand.logo ? '<img src="' + brand.logo + '" alt="">' : '<i></i>') + '</span><div style="flex:1;min-width:0"><div class="meta"><span>' + esc(bizName()) + '</span><span>ahora</span></div><b>' + esc(title) + '</b><span>' + esc(body) + '</span></div>';
-  $('#toasts').appendChild(el); setTimeout(() => el.remove(), 4500);
+  const box = $('#toasts');
+  while (box.children.length >= 3) box.firstChild.remove();
+  const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status');
+  el.innerHTML = '<span class="ic">' + (brand.logo ? '<img src="' + brand.logo + '" alt="">' : '<i></i>') + '</span><div style="flex:1;min-width:0"><div class="meta"><span>' + esc(bizName()) + '</span><span>ahora</span></div><b>' + esc(title) + '</b><span>' + esc(body) + '</span></div><i class="tbar"></i>';
+  const out = () => { if (el._out) return; el._out = true; el.classList.add('leave'); setTimeout(() => el.remove(), 380); };
+  el.addEventListener('click', out);
+  box.appendChild(el); setTimeout(out, 4600);
 }
 function notify(to, title, body) {
   notifs.unshift(N(to, title, body, 'Ahora'));
-  if (to === me()) toast(title, body);
+  if (to === me()) { toast(title, body); state.popBadge = true; state.ring = true; }
 }
-function modal(html) { $('#modal').innerHTML = '<div class="sheet">' + html + '</div>'; $('#modal').classList.add('open'); }
+function modal(html, cls) { $('#modal').innerHTML = '<div class="sheet' + (cls ? ' ' + cls : '') + '">' + html + '</div>'; $('#modal').classList.add('open'); }
 function closeModal() { $('#modal').classList.remove('open'); $('#modal').innerHTML = ''; }
 
 function eventForm() {
@@ -1006,12 +1182,14 @@ const act = {
     notify('owner', 'Eventos de hoy', txt); render(); },
   'new-event': eventForm,
   brand: brandForm,
+  palette: openPalette,
+  pal: d => runPal(+d.i),
+  collapse: () => { toggleCollapse(); render(); },
   signal: () => setOffline(!state.offline),
   install: () => { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; closeModal(); }); },
   reset: () => { const m = $('#modal .sheet'); if (m) m.insertAdjacentHTML('beforeend', '<div class="why" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">¿Seguro? Se borran los cambios a eventos y gastos. <button class="btn sm no" data-a="reset-ok">Sí, reiniciar</button></div>'); },
   'reset-ok': resetDemo,
-  color: d => { brand.color = d.c; saveBrand(); applyBrand(); brandForm(); },
-  side: d => { brand.side = d.s; saveBrand(); applyBrand(); brandForm(); },
+  theme: d => { const t = THEMES.find(x => x.id === d.t); if (!t) return; Object.assign(brand, {theme:t.id, color:t.accent, sideColor:t.side}); saveBrand(); applyBrand(); brandForm(); render(); },
   'logo-clear': () => { brand.logo = null; saveBrand(); render(); brandForm(); },
   'new-person': personForm,
   'edit-person': d => editPersonForm(d.id),
@@ -1040,18 +1218,75 @@ document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-a]');
   if (el && act[el.dataset.a]) act[el.dataset.a](el.dataset);
 });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModal(); });
+function shortcuts() {
+  const k = (a, b) => '<div class="sc-row"><span>' + b + '</span><span>' + a.split(' ').map(x => '<kbd>' + x + '</kbd>').join('') + '</span></div>';
+  modal('<div class="head"><h2>Atajos de teclado</h2><button class="btn sm" data-a="close">Cerrar</button></div><div class="sc">' +
+    k(MOD + ' K', 'Buscar sección o acción') + k(MOD + ' B', 'Ocultar o mostrar el menú') +
+    NAV[state.role].map((n, i) => k(String(i + 1), 'Ir a ' + n[1])).join('') +
+    (state.role === 'owner' ? k('N', 'Nuevo evento') : k('R', 'Registrar gasto')) +
+    k('E', 'Cambiar entre Dueño y Equipo') + k('P', 'Personalizar') + k('?', 'Ver atajos') + k('Esc', 'Cerrar ventanas') + '</div>');
+}
+const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function paletteItems() {
+  const owner = state.role === 'owner';
+  const items = NAV[state.role].map((n, i) => ({label: n[1], hint: 'Sección', key: String(i + 1), icon: n[0], run: () => go(n[0])}));
+  if (owner) items.push({label: 'Nuevo evento', hint: 'Acción', key: 'N', icon: 'calendario', run: eventForm}, {label: 'Agregar persona al equipo', hint: 'Acción', icon: 'equipo', run: personForm});
+  else items.push({label: 'Registrar gasto', hint: 'Acción', key: 'R', icon: 'registrar', run: () => go('registrar')});
+  items.push({label: owner ? 'Ver como Equipo' : 'Ver como Dueño', hint: 'Acción', key: 'E', icon: 'equipo', run: () => act.role({r: owner ? 'team' : 'owner'})},
+    {label: 'Personalizar colores, nombre y logo', hint: 'Acción', key: 'P', icon: 'inicio', run: brandForm},
+    {label: ui.collapsed ? 'Mostrar menú' : 'Ocultar menú', hint: 'Acción', key: MOD + ' B', icon: 'inicio', run: toggleCollapse},
+    {label: 'Ver atajos de teclado', hint: 'Ayuda', key: '?', icon: 'avisos', run: shortcuts});
+  events.forEach(e => items.push({label: e.cliente, hint: longDate(e.date), icon: 'calendario', run: () => { state.eventId = e.id; state.prev = state.view; go('evento'); }}));
+  return items;
+}
+const pal = {items: [], list: [], sel: 0};
+function openPalette() {
+  pal.items = paletteItems(); pal.sel = 0;
+  modal('<div class="pal"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="pal-q" placeholder="Buscar sección, evento o acción…" autocomplete="off" aria-label="Buscar"></div><div class="pal-list" id="pal-list" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></div>', 'palette');
+  drawPal(''); setTimeout(() => { const q = document.getElementById('pal-q'); if (q) q.focus(); }, 30);
+}
+function drawPal(q) {
+  const f = fold(q.trim());
+  pal.list = pal.items.filter(it => !f || fold(it.label + ' ' + it.hint).includes(f)).slice(0, 9);
+  if (pal.sel >= pal.list.length) pal.sel = 0;
+  const el = document.getElementById('pal-list'); if (!el) return;
+  el.innerHTML = pal.list.length ? pal.list.map((it, i) => '<button class="pal-it' + (i === pal.sel ? ' sel' : '') + '" data-a="pal" data-i="' + i + '" role="option" aria-selected="' + (i === pal.sel) + '">' + icon(it.icon) + '<span class="grow">' + esc(it.label) + '<span class="small muted"> · ' + esc(it.hint) + '</span></span>' + (it.key ? '<kbd>' + it.key + '</kbd>' : '') + '</button>').join('') : '<p class="muted small" style="padding:16px">Sin resultados.</p>';
+}
+function runPal(i) { const it = pal.list[i]; if (!it) return; closeModal(); setTimeout(it.run, 60); }
+document.addEventListener('keydown', ev => {
+  const open = $('#modal').classList.contains('open'), inPal = !!document.getElementById('pal-q');
+  if (ev.key === 'Escape') { if (open) closeModal(); return; }
+  if (inPal && ['ArrowDown', 'ArrowUp', 'Enter'].includes(ev.key)) {
+    ev.preventDefault();
+    if (ev.key === 'Enter') return runPal(pal.sel);
+    pal.sel = (pal.sel + (ev.key === 'ArrowDown' ? 1 : -1) + pal.list.length) % Math.max(1, pal.list.length); drawPal(document.getElementById('pal-q').value); return;
+  }
+  const mod = ev.metaKey || ev.ctrlKey, k = (ev.key || '').toLowerCase();
+  if (mod && k === 'k') { ev.preventDefault(); if (inPal) closeModal(); else openPalette(); return; }
+  if (mod && k === 'b') { ev.preventDefault(); toggleCollapse(); render(); return; }
+  const t = ev.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+  if (typing || mod || ev.altKey || open) return;
+  if (/^[1-9]$/.test(k)) { const n = NAV[state.role][+k - 1]; if (n) { ev.preventDefault(); go(n[0]); } return; }
+  if (k === 'n' && state.role === 'owner') { ev.preventDefault(); eventForm(); }
+  else if (k === 'r' && state.role === 'team') { ev.preventDefault(); go('registrar'); }
+  else if (k === 'e') act.role({r: state.role === 'owner' ? 'team' : 'owner'});
+  else if (k === 'p') { ev.preventDefault(); brandForm(); }
+  else if (ev.key === '?') shortcuts();
+  else if (k === '[') { toggleCollapse(); render(); }
+});
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'g-monto') { state.draft.monto = t.value; updDraft(); }
   if (t.id === 'g-nota') state.draft.nota = t.value;
+  if (t.id === 'pal-q') { pal.sel = 0; drawPal(t.value); return; }
   if (t.id === 'br-name') { brand.name = t.value; saveBrand(); render(); }
-  if (t.id === 'br-color') { brand.color = t.value; saveBrand(); applyBrand(); }
+  if (t.id === 'br-color') { brand.color = t.value; brand.theme = 'propia'; saveBrand(); applyBrand(); }
+  if (t.id === 'br-side') { brand.sideColor = t.value; brand.theme = 'propia'; saveBrand(); applyBrand(); }
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.id === 'br-logo' && t.files && t.files[0]) loadLogo(t.files[0]);
-  if (t.id === 'br-color') brandForm();
+  if (t.id === 'br-color' || t.id === 'br-side') { brandForm(); render(); }
   if (t.id === 'who') { state.personId = t.value; state.draft = null; go(state.view === 'evento' ? 'mis-eventos' : state.view); }
   if (t.id === 'g-evento') { state.draft.ev = t.value; render(); }
   if (t.id === 'g-foto' && t.files && t.files[0]) { try { state.draft.photo = URL.createObjectURL(t.files[0]); } catch (e) { state.draft.photo = 'sample'; } render(); }
